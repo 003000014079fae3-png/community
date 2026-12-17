@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10121b">
+    <meta
+      name="description"
+      content="マーベル・シネマティック・ユニバース（MCU）の映画とヒーローを紹介するファン向けガイド。"
+    >
+    <title>MCU FILM ARCHIVE | 映画ガイド</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="MCU Film Archive ホーム">
+        <span class="wordmark-mark" aria-hidden="true">M</span>
+        <span>MCU <span class="wordmark-light">FILM ARCHIVE</span></span>
+      </a>
+      <nav class="header-nav" aria-label="メインナビゲーション">
+        <a class="header-link" href="index.html#films">映画 <span aria-hidden="true">↗</span></a>
+        <a class="header-link" href="index.html#heroes">ヒーロー <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
+        <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A MARVEL MOVIE GUIDE</p>
+          <h1 id="hero-title">ひとつの世界。<br><span>広がり続ける物語。</span></h1>
+          <p class="hero-copy">
+            MCU映画を公開順にたどりながら、それぞれの作品の世界を見つけよう。
+          </p>
+          <a class="primary-link" href="#films">映画を探す <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-aside" aria-hidden="true">
+          <span class="hero-aside-label">THE<br>INFINITE<br>STORY</span>
+          <span class="hero-aside-number">MCU</span>
+        </div>
+        <div class="hero-bottom">
+          <span>MARVEL CINEMATIC UNIVERSE</span>
+          <span>映画ガイド / FILM GUIDE</span>
+        </div>
+      </section>
+
+      <section class="doomsday-promo" aria-labelledby="doomsday-title">
+        <div class="promo-art" aria-hidden="true">
+          <span class="promo-orbit promo-orbit-one"></span>
+          <span class="promo-orbit promo-orbit-two"></span>
+          <span class="promo-backdrop-word">DOOMSDAY</span>
+        </div>
+        <div class="promo-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> MCU FEATURE</p>
+          <p class="promo-status" id="doomsday-status" aria-live="polite">明日公開</p>
+          <h2 id="doomsday-title">AVENGERS<br><span>DOOMSDAY</span></h2>
+          <p class="promo-japanese-title">アベンジャーズ／ドゥームズデイ</p>
+          <p class="promo-description">アベンジャーズの新たな物語が、いよいよ幕を開ける。</p>
+          <div class="promo-actions">
+            <time class="promo-date" datetime="2026-12-18">2026年12月18日 公開</time>
+            <a
+              class="promo-link"
+              href="https://www.marvel.com/movies/avengers-doomsday"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Marvel公式サイト <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <span class="promo-index" aria-hidden="true">COMING<br>TO THE MCU</span>
+      </section>
+
+      <section class="films-section" id="films" aria-labelledby="films-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> EXPLORE THE UNIVERSE</p>
+            <h2 id="films-title">映画を見つける</h2>
+          </div>
+          <p class="section-description">公開順に並んだ映画から、気になる作品を選んでください。</p>
+        </div>
+
+        <div class="filters" aria-label="映画を絞り込む">
+          <label class="search-field">
+            <span class="visually-hidden">作品名で検索</span>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="film-search" type="search" placeholder="作品名で検索" autocomplete="off">
+          </label>
+          <label class="phase-filter">
+            <span class="visually-hidden">フェーズで絞り込む</span>
+            <select id="phase-filter">
+              <option value="all">すべてのフェーズ</option>
+              <option value="1">フェーズ 1</option>
+              <option value="2">フェーズ 2</option>
+              <option value="3">フェーズ 3</option>
+              <option value="4">フェーズ 4</option>
+              <option value="5">フェーズ 5</option>
+              <option value="6">フェーズ 6</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="results-count" id="results-count" aria-live="polite"></p>
+        <div class="film-grid" id="film-grid"></div>
+        <p class="empty-state" id="empty-state" hidden>該当する作品がありません。検索条件を変えてください。</p>
+      </section>
+
+      <section class="heroes-section" id="heroes" aria-labelledby="heroes-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> MEET THE HEROES</p>
+            <h2 id="heroes-title">ヒーローを知る</h2>
+          </div>
+          <p class="section-description">それぞれの能力や個性、活躍する映画を紹介します。</p>
+        </div>
+
+        <label class="search-field hero-search">
+          <span class="visually-hidden">ヒーロー名で検索</span>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="hero-search" type="search" placeholder="ヒーロー名・能力で検索" autocomplete="off">
+        </label>
+        <p class="results-count" id="hero-results-count" aria-live="polite"></p>
+        <div class="hero-grid" id="hero-grid"></div>
+        <p class="empty-state" id="hero-empty-state" hidden>該当するヒーローがいません。検索条件を変えてください。</p>
+      </section>
+
+      <section class="about-section" aria-labelledby="about-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> ABOUT THIS GUIDE</p>
+        <h2 id="about-title">映画とヒーローを知る。</h2>
+        <p>
+          映画カードから公開年やあらすじを、ヒーローカードから能力や個性を確認できます。
+          これはファン向けの非公式ガイドです。
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-wordmark" href="index.html">
+        <span class="wordmark-mark" aria-hidden="true">M</span>
+        <span>MCU <span class="wordmark-light">FILM ARCHIVE</span></span>
+      </a>
+      <span>Unofficial fan-made guide. Not affiliated with Marvel.</span>
+    </footer>
+  </body>
+</html>
